@@ -40,7 +40,7 @@ API testing and automation portfolio using **Postman** to validate RESTful endpo
 
 ### Status
 
-🚧 *Work in progress — setting up repository structure and initial Postman collection.*
+✅ *Completed (v1) — CRUD flows, negative scenario (404), Postman scripts, and test cases documentation published.*
 
 ---
 
@@ -80,4 +80,4 @@ Portfólio de testes e automação de APIs utilizando **Postman** para validar e
 
 ### Status
 
-🚧 *Em andamento — configurando a estrutura do repositório e a collection inicial no Postman.*
+✅ *Concluído (v1) — Fluxos de CRUD, cenário negativo (404), scripts no Postman e documentação de casos de teste publicados.*
