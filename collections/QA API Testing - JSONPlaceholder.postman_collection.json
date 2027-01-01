@@ -1,0 +1,271 @@
+{
+  "info": {
+    "_postman_id": "13d915d4-3b6b-432e-8f57-e8942168ded5",
+    "name": "QA API Testing - JSONPlaceholder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46402795"
+  },
+  "item": [
+    {
+      "name": "Buscar post por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// VALIDAR STATUS CODE, TEMPO DE RESPOSTA E CONTRATO BÁSICO\r",
+              "\r",
+              "// Cria um novo caso de teste no Postman que valida se o servidor responde com 200\r",
+              "pm.test(\"Status code is 200 Ok\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Caso de teste que pega o tempo que a API demorou para responder e exige que o tempo seja menor que 1s(1000ms).\r",
+              "pm.test(\"Response time is less than 1000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response matches expected contract\", function () {\r",
+              "    const jsonData = pm.response.json(); // converte o texto json em objeto JavaScript para inspecionar campos (A conevrsão deve ser feita porque o JSON é o fornato de transporte na rede e o JavaScript é formato de trabalho para testes)\r",
+              "\r",
+              "    pm.expect(jsonData).to.have.property(\"userId\").that.is.a(\"number\"); //Exige que exista chave userId e que o seu valor seja numerico\r",
+              "\r",
+              "    pm.expect(jsonData).to.have.property(\"id\").that.equals(Number(pm.environment.get(\"postId\"))); // Exige que o id exista e que ele seja convertido em numero e que seja igual ao postId no environment\r",
+              "\r",
+              "    pm.expect(jsonData).to.have.property(\"title\").that.is.a(\"string\"); // Garante que exista title e que seja um texto\r",
+              "    pm.expect(jsonData).to.have.property(\"body\").that.is.a(\"string\"); // Garante que exista um bory e que seja em texto\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Criar novo post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// VALIDAR 201, O TEMPO DE RESPOSTA E SE A API DEVOLVEU EXATAMENTO OS DADOS ENVIADOS\r",
+              "\r",
+              "pm.test(\"Status code is 201 Created\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 1000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.have.be.below(1000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Created post matches sent Payload\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"id\").that.is.a(\"number\");\r",
+              "    pm.expect(jsonData).to.have.property(\"title\").that.equals(\"QA API Smoke Test\");\r",
+              "    pm.expect(jsonData).to.have.property(\"body\").that.equals(\"Payload de exemplo criado no Postman\")\r",
+              "    pm.expect(jsonData).to.have.property(\"userId\").that.equals(1);\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n// No RAW o Postman envia o texto estruturado exatamente no formato desejado (No caso, Json)\r\n\r\n{\r\n    \"title\": \"QA API Smoke Test\", // Titulo do post que está sendo simulado a criação\r\n    \"body\": \"Payload de exemplo criado no Postman\", // Conteúdo principal do Post\r\n    \"userId\": 1 // ID do \"dono\"/usuário do Post\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar título do post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// VALIDAR 200, O TEMPO DE RESPOSTA E SE A API ATUALIZOU O TITULO ENVIADOS\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function (){\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 1000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Post title was updated\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"id\").that.equals(Number(pm.environment.get(\"postId\")));\r",
+              "    pm.expect(jsonData).to.have.property(\"title\").that.equals(\"QA Title Updated\");\r",
+              "    pm.expect(jsonData).to.have.property(\"body\").that.is.a(\"string\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"QA Title Updated\"\r\n}\r\n\r\n// O PATCH alterá apenas o que foi enviado (O title nesse caso), enquanto o PUT exige que seja alterado tudo (title, body e userId)",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Remover post por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 1000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is an empty object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\").and.to.be.empty; // Inicia a asserção garantindo que o retorno é um objeto e encadeia uma condição que exige que o objeto não tenha chave/propriedade (Retorne {} vazio)\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "// NO DELETE NÃO PRECISA DE BODY",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar post INEXISTENTE - 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 1000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body is an empty object on not found\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\").and.to.be.empty;\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
